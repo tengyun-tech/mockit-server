@@ -1,0 +1,32 @@
+{
+  "name": "mockit-server",
+  "version": "0.1.0",
+  "description": "Zero-config OpenAPI 3.x mock HTTP server CLI for parallel frontend & backend development.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "mockit-server": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node ./dist/cli.js --spec ./examples/openapi.yaml",
+    "test": "esbuild tests/*.test.ts --bundle --packages=external --platform=node --format=esm --outdir=.tmp-test && node --test .tmp-test/*.test.js && rm -rf .tmp-test"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "esbuild": "^0.24.0",
+    "typescript": "~5.6.3"
+  }
+}
